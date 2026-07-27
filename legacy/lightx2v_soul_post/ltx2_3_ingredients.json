@@ -1,0 +1,55 @@
+{
+    "_comment": "LTX-2 (env) + LTX-2.3 dev + Ingredients IC-LoRA. Aligned with HF README dev settings (768x448, 30 steps, CFG 4, STG block 29, LoRA 1.4). Run from LightX2V repo root.",
+    "infer_steps": 30,
+    "target_video_length": 121,
+    "target_height": 448,
+    "target_width": 768,
+    "attn_type": "torch_sdpa",
+    "norm_modulate_backend": "torch",
+    "modulate_with_rmsnorm": "torch",
+    "sample_guide_scale": 4.0,
+    "sample_shift": [2.05, 0.95],
+    "enable_cfg": true,
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "vae_cpu_offload": true,
+    "gemma_cpu_offload": true,
+    "num_channels_latents": 128,
+    "num_layers": 48,
+    "fps": 24,
+    "audio_fps": 24000,
+    "audio_mel_bins": 16,
+    "double_precision_rope": true,
+    "use_tiling_vae": true,
+    "dit_original_ckpt": "models/LTX-2.3/ltx-2.3-22b-dev.safetensors",
+    "lora_configs": [
+        {
+            "path": "models/LTX-2.3-22b-IC-LoRA-Ingredients/ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors",
+            "strength": 1.4
+        }
+    ],
+    "ref_downscale_factor": 1.0,
+    "reference_video_strength": 1.0,
+    "caption_proj_before_connector": true,
+    "cross_attention_adaln": true,
+    "apply_gated_attention": true,
+    "mm_guider": {
+        "enabled": true,
+        "video": {
+            "cfg_scale": 4.0,
+            "stg_scale": 1.0,
+            "stg_blocks": [29],
+            "modality_scale": 3.0,
+            "rescale_scale": 0.7,
+            "skip_step": 0
+        },
+        "audio": {
+            "cfg_scale": 7.0,
+            "stg_scale": 1.0,
+            "stg_blocks": [29],
+            "modality_scale": 3.0,
+            "rescale_scale": 0.7,
+            "skip_step": 0
+        }
+    }
+}

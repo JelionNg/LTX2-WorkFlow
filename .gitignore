@@ -1,0 +1,17 @@
+# 运行产物
+logs/
+outputs/
+*.mp4
+!assets/**
+
+# Python / 环境
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# 系统
+.DS_Store
+*.swp
+*.tmp
+concat_list.txt
